@@ -17,9 +17,9 @@ inputs:
     required: false
     default: ""
   raptor_version:
-    description: "raptor CLI version to install: 'latest' or an exact release tag. Ignored when raptor-download-url is set."
+    description: "raptor CLI version to install: an exact release tag, or 'latest'. Empty (default) uses the version pinned in module-ci-core.sh. Ignored when raptor-download-url is set."
     required: false
-    default: "latest"
+    default: ""
   raptor-download-url:
     description: "Exact URL to download the raptor linux-amd64 binary from, bypassing the default location."
     required: false

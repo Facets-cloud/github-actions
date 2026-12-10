@@ -29,7 +29,10 @@ PATH_PREFIX="${PATH_PREFIX:-}"
 ALL_MODULES="${ALL_MODULES:-false}"
 APPLY_OUTPUT_TYPES="${APPLY_OUTPUT_TYPES:-true}"
 AUTO_CREATE_INTENTS="${AUTO_CREATE_INTENTS:-true}"
-RAPTOR_VERSION="${RAPTOR_VERSION:-latest}"
+# The one raptor pin for every host (GitHub action, GitLab, Bitbucket). Empty or
+# unset => this tag; 'latest' must be asked for explicitly. To bump: change this
+# tag to a release of Facets-cloud/raptor-releases and cut a new v1.x.y tag here.
+RAPTOR_VERSION="${RAPTOR_VERSION:-v0.1.148}"
 RAPTOR_DOWNLOAD_URL="${RAPTOR_DOWNLOAD_URL:-}"
 TERRAFORM_VERSION="${TERRAFORM_VERSION:-1.5.7}"
 TRIVY_VERSION="${TRIVY_VERSION:-0.72.0}"
@@ -98,7 +101,7 @@ install_tools() {
   if ! command -v raptor >/dev/null 2>&1; then
     local url
     if [ -n "$RAPTOR_DOWNLOAD_URL" ]; then url="$RAPTOR_DOWNLOAD_URL"
-    elif [ -z "$RAPTOR_VERSION" ] || [ "$RAPTOR_VERSION" = "latest" ]; then
+    elif [ "$RAPTOR_VERSION" = "latest" ]; then
       url="https://github.com/Facets-cloud/raptor-releases/releases/latest/download/raptor-linux-amd64"
     else
       url="https://github.com/Facets-cloud/raptor-releases/releases/download/${RAPTOR_VERSION}/raptor-linux-amd64"
