@@ -127,8 +127,8 @@ repository.
     published doc).
 
   These require a `raptor` release that ships all of them (`--feature-branch`, `--git-ref`,
-  row-level provenance in the list JSON, and `delete --stage`). Pin `raptor_version` if
-  `latest` ever lags. Publish works on any recent `raptor`; cleanup safely no-ops when the
+  row-level provenance in the list JSON, and `delete --stage`). The action installs the
+  raptor release pinned in `module-ci-core.sh`; set `raptor_version` to override it. Publish works on any recent `raptor`; cleanup safely no-ops when the
   provenance fields are absent.
 - **Trigger:** use `pull_request` (not `pull_request_target`). `pull_request_target`
   checks out the base ref, which would produce an empty changed-file diff and incorrect
@@ -142,7 +142,7 @@ repository.
 | `username` | yes | — | Facets username. Pass the `FACETS_USERNAME` secret. |
 | `token` | yes | — | Facets API token. Pass the `FACETS_TOKEN` secret. |
 | `github_token` | no | `""` | GitHub token. Enables the PR **preview comment** and, in **cleanup**, reading the PR's commit SHAs for the ownership check. When absent, those are skipped (cleanup does nothing, safely). |
-| `raptor_version` | no | `latest` | `latest`, or an exact release tag such as `v1.2.3`. Ignored when `raptor-download-url` is set. |
+| `raptor_version` | no | `""` | An exact release tag such as `v1.2.3`, or `latest`. Empty uses the pinned version (`RAPTOR_VERSION` default in `module-ci-core.sh`), so a new raptor release cannot change CI until the pin is bumped. Ignored when `raptor-download-url` is set. |
 | `raptor-download-url` | no | `""` | Exact URL to download the raptor `linux-amd64` binary from, bypassing the default `Facets-cloud/raptor-releases` location. When set, `raptor_version` is ignored. An escape hatch for testing / pre-release raptor builds and enterprise mirrors. |
 | `terraform-version` | no | `1.5.7` | Terraform version installed (from `releases.hashicorp.com`) for raptor's module validation. Not installed in **cleanup** mode. |
 | `trivy-version` | no | `0.72.0` | Trivy version installed (from `aquasecurity/trivy` releases, no `v` prefix) for raptor's module security scan. Not installed in **cleanup** mode. |
@@ -232,7 +232,7 @@ jobs:
           username: ${{ secrets.FACETS_USERNAME }}
           token: ${{ secrets.FACETS_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          # raptor_version: v1.2.3   # pin if 'latest' lags the --feature-branch flag
+          # raptor_version: v1.2.3   # override the pinned raptor release
           # path-prefix: infra/      # if modules live at infra/modules/...
 ```
 
