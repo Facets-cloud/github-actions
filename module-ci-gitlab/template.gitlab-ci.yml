@@ -66,6 +66,7 @@ facets-module-ci:
           export MC_DIFF_RANGE=""
         fi
       fi
+      export MC_REQUEST_TERM="MR"
       export PATH_PREFIX="${FACETS_PATH_PREFIX}"
       export MC_COMMENT_DIR="${CI_PROJECT_DIR}/.facets-mci"
       mkdir -p "${MC_COMMENT_DIR}"
