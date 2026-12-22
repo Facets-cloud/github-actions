@@ -20,6 +20,8 @@
 #   AUTO_CREATE_INTENTS "true" (default) => raptor --auto-create for new intents
 #   CONTROL_PLANE_URL / FACETS_USERNAME / FACETS_TOKEN   raptor auth (read by raptor)
 #   RAPTOR_VERSION / RAPTOR_DOWNLOAD_URL / TERRAFORM_VERSION / TRIVY_VERSION
+#   MC_REQUEST_TERM    what the host calls a change request, for the comment text:
+#                      "PR" (default) or "MR" (GitLab)
 #   MC_COMMENT_DIR     dir to write preview_outputs.md / preview_modules.md
 #                      (default: a temp dir, printed at the end)
 set -uo pipefail
@@ -33,6 +35,7 @@ RAPTOR_VERSION="${RAPTOR_VERSION:-latest}"
 RAPTOR_DOWNLOAD_URL="${RAPTOR_DOWNLOAD_URL:-}"
 TERRAFORM_VERSION="${TERRAFORM_VERSION:-1.5.7}"
 TRIVY_VERSION="${TRIVY_VERSION:-0.72.0}"
+MC_REQUEST_TERM="${MC_REQUEST_TERM:-PR}"
 WORK="$(mktemp -d)"
 MC_COMMENT_DIR="${MC_COMMENT_DIR:-$WORK}"
 FAILURES="${WORK}/ci_failures"
@@ -215,7 +218,7 @@ publish_declaration() {
 preview_modules() {
   local dirs="$1" comment="${MC_COMMENT_DIR}/preview_modules.md" ac; ac="$(auto_create_flag)"
   [ -n "$dirs" ] || return 0
-  { echo "### Facets module preview"; echo; echo "This branch now owns the single **preview slot** for each module below (concurrent MRs on the same module: last push wins)."; echo; echo "| Module | Type | Flavor | Version | Result |"; echo "|---|---|---|---|---|"; } > "$comment"
+  { echo "### Facets module preview"; echo; echo "This branch now owns the single **preview slot** for each module below (concurrent ${MC_REQUEST_TERM}s on the same module: last push wins)."; echo; echo "| Module | Type | Flavor | Version | Result |"; echo "|---|---|---|---|---|"; } > "$comment"
   local dir type flavor version ref result ok
   for dir in $dirs; do
     log "::group::Preview ${dir}"
